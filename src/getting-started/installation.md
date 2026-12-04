@@ -85,11 +85,11 @@ To run TeamSBC on virtual machines we provide the `virt` image type for [Makalu]
 
 ##### x86_64 {#x86_64}
 
-- [TeamSBC 46 Makalu (virt, x86_64)](https://artifacts.teamsbc.net/main/46/x86_64/teamsbc-makalu-virt/index.html)
+- [TeamSBC Makalu (virt, x86_64)](https://artifacts.teamsbc.net/main/x86_64/teamsbc-makalu-virt/index.html)
 
 ##### aarch64
 
-- [TeamSBC 46 Makalu (virt, aarch64)](https://artifacts.teamsbc.net/main/46/aarch64/teamsbc-makalu-virt/index.html)
+- [TeamSBC Makalu (virt, aarch64)](https://artifacts.teamsbc.net/main/aarch64/teamsbc-makalu-virt/index.html)
 
 ### Single Board Computers
 
@@ -101,7 +101,7 @@ To run TeamSBC on the Raspberry Pi 4 we provide the `rpi4` image type for [Makal
 
 ##### aarch64
 
-- [TeamSBC 46 Makalu (rpi4, aarch64)](https://artifacts.teamsbc.net/main/46/aarch64/teamsbc-makalu-rpi4/index.html)
+- [TeamSBC Makalu (rpi4, aarch64)](https://artifacts.teamsbc.net/main/aarch64/teamsbc-makalu-rpi4/index.html)
 
 
 #### Raspberry Pi 5
@@ -112,4 +112,4 @@ To run TeamSBC on the Raspberry Pi 5 we provide the `rpi5` image type for [Makal
 
 ##### aarch64
 
-- [TeamSBC 46 Makalu (rpi5, aarch64)](https://artifacts.teamsbc.net/main/46/aarch64/teamsbc-makalu-rpi5/index.html)
+- [TeamSBC Makalu (rpi5, aarch64)](https://artifacts.teamsbc.net/main/aarch64/teamsbc-makalu-rpi5/index.html)

@@ -19,18 +19,17 @@ The current `makalu-virt` definition includes an experimental `tmux` system exte
 
 ## Structure
 
-Disk images are organized by branch, Fedora version, architecture, and image type. For example:
+Disk images, update payloads, and extensions are organized by branch, architecture, and image type. For example:
 
 ```text
 artifacts.teamsbc.net/
   main/
-    46/
-      x86_64/
-        teamsbc-makalu-virt/
-      aarch64/
-        teamsbc-makalu-virt/
-        teamsbc-makalu-rpi4/
-        teamsbc-makalu-rpi5/
+    x86_64/
+      teamsbc-makalu-virt/
+    aarch64/
+      teamsbc-makalu-virt/
+      teamsbc-makalu-rpi4/
+      teamsbc-makalu-rpi5/
 ```
 
 Update payloads and extensions use the same grouping on their respective publication domains. Unlike the [package repositories](./packages.md#repository-layout-and-signing), these outputs use versioned filenames within an image-type directory rather than `latest/` and dated snapshot directories.
