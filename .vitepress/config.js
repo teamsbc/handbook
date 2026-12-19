@@ -76,6 +76,7 @@ export default defineConfig({
       {
         text: 'Development',
         items: [
+          { text: 'Release Channels', link: '/development/channels' },
           { text: 'Packages', link: '/development/packages' },
           { text: 'Artifacts', link: '/development/artifacts' },
           { text: 'Infrastructure', link: '/development/infrastructure' },

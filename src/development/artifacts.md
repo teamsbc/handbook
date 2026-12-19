@@ -19,7 +19,7 @@ The current `makalu-virt` definition includes an experimental `tmux` system exte
 
 ## Structure
 
-Disk images, update payloads, and extensions are organized by branch, architecture, and image type. For example:
+Disk images, update payloads, and extensions are organized by [release channel](./channels.md), architecture, and image type. For example:
 
 ```text
 artifacts.teamsbc.net/
@@ -32,7 +32,7 @@ artifacts.teamsbc.net/
       teamsbc-makalu-rpi5/
 ```
 
-Update payloads and extensions use the same grouping on their respective publication domains. Unlike the [package repositories](./packages.md#repository-layout-and-signing), these outputs use versioned filenames within an image-type directory rather than `latest/` and dated snapshot directories.
+Update payloads and extensions use the same grouping on their respective publication domains. Image outputs use versioned filenames within an image-type directory. [Package repositories](./packages.md#repository-layout-and-signing) group RPMs by repository name under each architecture.
 
 ## Image Identity and Version
 
