@@ -1,6 +1,6 @@
 # Community
 
-The TeamSBC community is a place to ask questions, share what you are running, and help shape the project. Whether you are trying your first image or working on a change to the distribution, come hang out with us. Experiences from different devices and setups help us understand what works well and what needs more attention.
+The TeamSBC community is a place where you can ask questions, share the setup you are running on, or try and help form the project. Whether you are trying your first image or working on a change to the distribution, come hang out with us. Experiences from different devices and setups help us understand what works well and what needs more attention.
 
 ## Bugs and Feature Requests
 

@@ -12,9 +12,9 @@ You can read this chapter to learn:
 
 ## What is TeamSBC?
 
-TeamSBC is a Linux distribution aimed at single board computers and virtual machines. It provides disk images that you can use as a starting point for a device, then configure for the tasks you want it to perform.
+TeamSBC is a Linux distribution aimed at single board computers. It provides disk images that you can use as a starting point for a device, then configure for the tasks you want it to perform.
 
-The project is intended for people who enjoy exploring and working with their systems. You might be experimenting with a board, setting up a small server, or investigating how an image is assembled. TeamSBC is still developing, and the [intended audience](../preface/intended-audience.md) page explains what that means for getting started.
+The project is intended for people who enjoy exploring and working with their systems. You might be experimenting with a board, setting up a small server, or investigating how an image is assembled.
 
 ## Relation to Fedora
 
@@ -24,7 +24,7 @@ That relationship will feel familiar if you have used Fedora before, through its
 
 ## Differences with Fedora
 
-The most visible differences are in the tools used for everyday system administration. The handbook's maintenance chapters explain how to work with them on each variant.
+The most visible differences are in the tools used for everyday system administration. The handbook's maintenance chapters explain how to work with them on each variant. If you are already familiar with Fedora then the most important differences are listed below.
 
 ### SELinux
 
@@ -64,9 +64,7 @@ TeamSBC does not include `firewalld` by default. Instead it provides the `nftabl
 
 ## Goals of TeamSBC
 
-The goal is to provide a simple, minimal, integrated approach to running your favorite single board computers reliably and safely. TeamSBC aims to build on upstream projects and use their functionality directly where it fits the distribution's needs.
-
-These goals guide the selection of components and defaults. They also leave room for you to adapt an installation or [build a customized image](../customization/build-your-own.md) for your own use.
+The goal is to provide a straightforward, very small, integrated approach to running your favorite single board computers reliably and safely. TeamSBC aims to build on upstream projects and use their functionality directly where it fits.
 
 ## What does the name mean?
 
