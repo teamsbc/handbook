@@ -69,7 +69,7 @@ Wait for the command to finish successfully, then safely eject the card. Insert 
 
 Connect the display and keyboard or serial console you plan to use, then power on the device. For a virtual machine, use its console.
 
-If you have not configured the timezone and root password beforehand, `systemd-firstboot` will prompt for them during boot. Complete those prompts as described in [online provisioning](./provisioning.md#online-provisioning). If you prepared the image offline, follow any remaining steps in the provisioning chapter, including SELinux relabeling where required.
+If you have not configured the timezone and root password beforehand, `systemd-firstboot` will prompt for them during boot. Complete those prompts as described in [online provisioning](./provisioning.md#online-provisioning).
 
 Once booting completes, you can log in and continue with [after provisioning](./provisioning.md#after-provisioning) to set up users, networking, and other configuration for your device.
 

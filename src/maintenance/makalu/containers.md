@@ -102,11 +102,11 @@ definition does not remove the downloaded image or any persistent data.
 ## Persistent data
 
 Container filesystems are disposable. Store application data in a Podman volume
-or a host directory outside `/usr`; back up that data separately. Host bind mounts
-may need an SELinux label such as `:Z` for private container access. Only relabel
-directories intended for the container; do not relabel system directories. See
-the [Podman run documentation](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
-for mount options and SELinux labeling.
+or a host directory outside `/usr`. Back up that data separately. When you bind
+mount a host directory, give the container access only to the files it needs.
+Use a read-only mount (`:ro`) for files the application only reads. See the
+[Podman run documentation](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
+for mount options.
 
 ## Updating container images
 

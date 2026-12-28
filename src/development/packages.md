@@ -1,6 +1,6 @@
 # Packages
 
-TeamSBC uses Fedora packages as its foundation and layers its own RPM packages on top. These packages supply the distribution's identity, configuration, SELinux policy, and board-specific firmware. Changing one of these areas usually starts in the [packages repository](https://github.com/teamsbc/packages), while deciding which packages an image includes belongs in the [artifacts repository](https://github.com/teamsbc/artifacts).
+TeamSBC uses Fedora packages as its foundation and layers its own RPM packages on top. These packages supply the distribution's identity, configuration, and board-specific firmware. Changing one of these areas usually starts in the [packages repository](https://github.com/teamsbc/packages), while deciding which packages an image includes belongs in the [artifacts repository](https://github.com/teamsbc/artifacts).
 
 Each package in `common/` or `firmware/` has a directory containing its RPM spec and any local sources, configuration files, or patches. The spec describes the build requirements, installation steps, package contents, and scriptlets that run when the package is installed or removed.
 
@@ -12,7 +12,6 @@ The `common/` directory contains the packages that define the shared system and 
 | --- | --- |
 | `teamsbc-release` | Operating system identity, service presets, and kernel-install configuration |
 | `teamsbc-config` | Disk provisioning configuration and Makalu's update transfers and import keyring |
-| `teamsbc-selinux` | SELinux policy adjustments for TeamSBC's services and workflows |
 
 Some specs produce several subpackages. For example, `teamsbc-release` and `teamsbc-config` separate common files from variant-specific configuration. When changing a file, look at the relevant `%files` section and dependencies to understand which installations receive it.
 
@@ -56,4 +55,4 @@ RPMs are signed with the TeamSBC GPG key. Its public key is [published with the 
 
 Start with the spec and sources for the package that owns the behavior you want to change. Review its expanded spec, dependencies, file ownership, and scriptlets before building. The CI workflow shows the source preparation and build steps to reproduce locally in a matching Fedora environment.
 
-For configuration changes, test both a fresh installation and an upgrade where existing configuration matters. A successful RPM build does not establish that a service can use the installed files or that SELinux permits the intended operation. See [testing](./testing.md) for guidance on checking those behaviors and running the repository helper tests.
+For configuration changes, test both a fresh installation and an upgrade where existing configuration matters. Start the affected service and verify that it can read its configuration and perform the intended operation. See [testing](./testing.md) for guidance on checking those behaviors and running the repository helper tests.

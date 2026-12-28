@@ -28,9 +28,6 @@ After you complete the prompts, booting continues to the login prompt. Log in as
 
 ## Offline Provisioning
 
-> [!WARNING]
-> If you provision your image offline using `systemd` tooling older than version 262 (as documented here) you must create the `.autorelabel` file in the filesystem root of the image. The relevant version is that of the tooling on the host performing the provisioning. This is due to [a bug in `systemd`](https://github.com/systemd/systemd/issues/42643) where it assigns the wrong SELinux contexts to certain files. The bug is fixed in version 262, so this workaround is unnecessary when provisioning with `systemd` 262 or newer. The workaround will incur an additional reboot when you boot your image for the first time. See [auto-relabeling](#auto-relabeling) for how to do so.
-
 Offline provisioning lets you set initial values in the image before the device boots. Run the commands in this section on the Linux host computer preparing the image, after [unpacking the download](./installation.md#download-and-unpack) and before writing it to storage or starting a virtual machine.
 
 The host needs the `systemd` image-management tools used below. The examples use `sudo` to run them as root on that host; this is separate from TeamSBC's use of `run0` on the installed system. Replace `teamsbc-makalu-rpi4-46.20261010.0.raw` throughout with your unpacked image's filename.
@@ -64,25 +61,9 @@ Enabling the service is only part of preparing remote access. The device also ne
 
 The [Makalu users](../maintenance/makalu/users.md) and [networking](../maintenance/makalu/networking.md) chapters are still being written.
 
-### Auto Relabeling
-
-If you performed any of the above actions using host `systemd` tooling older than version 262, you will need to touch the `.autorelabel` file in the filesystem root of your image to correct its SELinux labels. This will incur a reboot during the first boot of your system and take some time. You can skip this section if you provisioned the image using `systemd` 262 or newer.
-
-Create an empty marker file on your host and copy it into the image's filesystem root as `/.autorelabel`:
-
-```console
-$ touch autorelabel
-$ sudo systemd-dissect --copy-to teamsbc-makalu-rpi4-46.20261010.0.raw autorelabel /.autorelabel
-$ rm autorelabel
-```
-
-The final command removes the temporary file from the host; the marker remains in the image. During first boot, the system uses it to trigger relabeling. Allow that process and the additional reboot to finish before attempting to log in.
-
-For more information you can read the related [TeamSBC Bug](https://github.com/teamsbc/distribution/issues/29) or [`systemd` bug](https://github.com/systemd/systemd/issues/42643).
-
 ### Boot the Prepared Image
 
-After provisioning and adding the relabel marker where required, return to [installation](./installation.md#virtual-machine-setup) to attach the image to a virtual machine or [write it to your microSD card](./installation.md#microsd). Make sure you use the same image file you modified.
+Return to [installation](./installation.md#virtual-machine-setup) to attach the image to a virtual machine or [write it to your microSD card](./installation.md#microsd). Make sure you use the same image file you modified.
 
 The timezone and root password are already set, so boot can continue without asking for those values. Use the console or your prepared remote access to log in once the system is ready.
 

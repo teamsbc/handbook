@@ -20,9 +20,6 @@ $ run0 hostnamectl set-hostname mydevice
 > [!NOTE]
 > Commands in the maintenance section are expected to be run as root, so the examples omit `run0`.
 
-> [!WARNING]
-> Some commands can fail when run with `run0` because of an [SELinux issue](https://github.com/teamsbc/distribution/issues/64). If a command fails, try `run0 --via-shell` before the command.
-
 ## Managing Services
 
 Services are managed through `systemctl`.

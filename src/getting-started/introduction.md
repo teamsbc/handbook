@@ -26,6 +26,10 @@ That relationship will feel familiar if you have used Fedora before, through its
 
 The most visible differences are in the tools used for everyday system administration. The handbook's maintenance chapters explain how to work with them on each variant.
 
+### SELinux
+
+TeamBSC does not use SELinux. The kernel is rebuilt without support for it and the related userland tools are missing. SELinux is currently very difficult to reconcile on the cohesive model that TeamSBC follows.
+
 ### `systemd`
 
 TeamSBC prefers to use `systemd` functionality when possible. The goal is a smaller, more integrated system whose components follow related configuration and administration conventions.

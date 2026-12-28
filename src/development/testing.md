@@ -16,19 +16,19 @@ Reboot after changes that affect boot files, service startup, or persistent conf
 
 When changing initial setup, test both interactive first-boot provisioning and the offline route when the change affects both. Record the version of the host's `systemd` tooling for offline provisioning, since the host modifies the image and its behavior can differ from the tools inside TeamSBC.
 
-Check whether credentials and configuration have the intended SELinux labels and whether setup completes after any required relabeling. The [provisioning chapter](../getting-started/provisioning.md#auto-relabeling) explains the relabel marker used with older host tooling.
+After [offline provisioning](../getting-started/provisioning.md#offline-provisioning), boot the image and verify that the system uses the configured timezone and accepts the root password at the console without repeating the setup prompts.
 
 Disk-layout changes should be exercised on storage matching the image's size and on a larger destination. This helps reveal problems with partition creation, discovery, and filesystem growth. For Makalu, also inspect the populated `/usr` partition and the empty update slot, and ensure the layout agrees with the `repart.d` files shipped by `teamsbc-config`.
 
 ## Package and Update Changes
 
-For package changes, inspect the built RPM's contents and test installation in a matching environment. When an upgrade can encounter existing files or configuration, test that route as well as a fresh installation. Check dependencies, scriptlets, service behavior, and any SELinux denials relevant to the change.
+For package changes, inspect the built RPM's contents and test installation in a matching environment. When an upgrade can encounter existing files or configuration, test that route as well as a fresh installation. Check dependencies, scriptlets, and service behavior.
 
 For Makalu update work, keep the `/usr` payload and UKI on the same image version and test the transition to the new version, including a reboot. Check that the source filenames, transfer patterns, partition labels, and boot entries agree.
 
 System extension changes need a compatible base image. The current extension build uses the image's identity and version, so record both when testing that the extension can be used and its application runs.
 
-For changes to extension activation during boot, inspect the initrd in the built UKI and test with an installed extension across a reboot. Check the initrd and main-system journals for `systemd-sysext-sysroot.service` and `systemd-sysext.service`, and confirm `systemd-sysext status` shows the expected extensions. If the extension supplies a systemd generator, verify that its units are generated and start as configured without a manual manager reload. Test an update and rollback as well as a fresh boot, and check for SELinux denials.
+For changes to extension activation during boot, inspect the initrd in the built UKI and test with an installed extension across a reboot. Check the initrd and main-system journals for `systemd-sysext-sysroot.service` and `systemd-sysext.service`, and confirm `systemd-sysext status` shows the expected extensions. If the extension supplies a systemd generator, verify that its units are generated and start as configured without a manual manager reload. Test an update and rollback as well as a fresh boot.
 
 ## Hardware Testing
 
