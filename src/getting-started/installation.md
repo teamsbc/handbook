@@ -1,8 +1,8 @@
 # Installation
 
-TeamSBC provides disk images prepared for specific devices and virtual machines. Installation starts with choosing the right image, unpacking it, and either attaching it to a virtual machine or writing it to your device's storage.
+TeamSBC provides disk images which are created for specific devices, configurations, and virtual machines. Installation thus starts with choosing the right image for your use case, unpacking it, and either attaching it to a virtual machine or writing it to a device's storage.
 
-Before downloading an image, read about the [variants](./variants.md) to learn about the current maintenance model. Then find an image that matches your device and architecture in the [supported devices list](#supported-devices).
+Before downloading an image, read about the [variants](./variants.md) so you know which one you want to pick. Then find an image that matches your device and architecture in the [supported devices list](#supported-devices).
 
 ## Before You Start
 
@@ -10,11 +10,11 @@ You will need:
 
 - A device with a matching TeamSBC image, or a virtual machine configured for the image's architecture and UEFI booting.
 - A computer to download and unpack the image. The command examples below assume a Linux host.
-- Enough free space on that computer for the compressed download and the unpacked disk image.
-- For a physical device, storage large enough to hold the unpacked image and a way to write to it, such as a microSD card and card reader.
+- Enough free space on that computer for the compressed download and the unpacked disk image together (usually 1-2 GiB).
+- For a physical device, a storage large enough to hold the unpacked image and a way to write to it, such as a microSD card and card reader, an NVMe drive, or a USB disk depending on what you're using.
 - A way to interact with the device during first boot, such as a display and keyboard, a serial console, or a virtual machine console. If you plan to prepare the image for use without a local console, read [offline provisioning](./provisioning.md#offline-provisioning) before writing it to storage.
 
-Commands in this chapter run on the computer preparing the image. Replace the example filename with the image you downloaded and the example device path with your actual destination device.
+The commands in this chapter are ran on the computer *preparing* the image. Replace the example filename with the image you downloaded and the example device path with your actual destination device.
 
 ## Installation Steps
 
@@ -42,13 +42,15 @@ After preparing the image, follow the route below for a virtual machine or a phy
 
 ### Virtual Machine Setup
 
-Use a `virt` image that matches the architecture you intend to run. In your preferred virtual machine manager, create a machine using the unpacked raw image as its existing disk rather than as installer media. Configure the machine to use UEFI firmware, since TeamSBC uses `systemd-boot`.
+Use a `virt` image that matches the architecture you intend to run. In your preferred virtual machine manager, create a machine using the unpacked raw image as its existing disk rather than as installer media. Configure the machine to use UEFI firmware, since TeamSBC uses `systemd-boot` and thus only supports UEFI boot.
 
-Open the virtual machine console and start it. Continue with [first boot](#first-boot) below. You do not need to write the image to a microSD card.
+Open the virtual machine console and start it. Continue with [first boot](#first-boot) below. You do not need to do anything else.
 
-### microSD
+### microSD / NVMe / USB
 
-Many single board computers boot from a microSD card. Insert the card into a reader attached to your host computer and identify its device path using your host's disk utility. Compare the device's capacity and model with the card you inserted. If needed, compare the device list before and after inserting the card.
+Many single board computers boot from other storage, the approach here is similar between them but we'll use a microSD card as the example.
+
+Insert the card into a reader attached to your host computer and identify its device path using your host's disk utility or `dmesg`. Make sure to compare the device's capacity and model with the card you inserted. If needed, compare the device list before and after inserting the card. Make *extra* sure you know the path to your device, getting it wrong can result in overwriting the wrong disk.
 
 The example below uses `/dev/sde` for the whole card. Your device path may be different. Use the whole-device path rather than a partition path such as `/dev/sde1`, and unmount any mounted partitions on the card before writing.
 
@@ -67,7 +69,7 @@ Wait for the command to finish successfully, then safely eject the card. Insert 
 
 ### First Boot
 
-Connect the display and keyboard or serial console you plan to use, then power on the device. For a virtual machine, use its console.
+Connect the display and keyboard or serial console you plan to use, then power on the device. For a virtual machine, use its console. Note that `systemd-firsboot` might only show on serial; so you might have to attach your UART if you see nothing on the screen. If this is an issue for you, you should probably use [offline provisioning](./provisioning.md#offline-provisioning).
 
 If you have not configured the timezone and root password beforehand, `systemd-firstboot` will prompt for them during boot. Complete those prompts as described in [online provisioning](./provisioning.md#online-provisioning).
 

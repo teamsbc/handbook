@@ -59,8 +59,6 @@ This enables `sshd` for subsequent boots of the TeamSBC installation. It does no
 
 Enabling the service is only part of preparing remote access. The device also needs a working network connection and an account whose authentication is allowed by its SSH configuration. Setting the root password alone does not guarantee remote root login. If you have not prepared those details, keep a console available for the first boot so you can finish the setup.
 
-The [Makalu users](../maintenance/makalu/users.md) and [networking](../maintenance/makalu/networking.md) chapters are still being written.
-
 ### Boot the Prepared Image
 
 Return to [installation](./installation.md#virtual-machine-setup) to attach the image to a virtual machine or [write it to your microSD card](./installation.md#microsd). Make sure you use the same image file you modified.
@@ -69,7 +67,7 @@ The timezone and root password are already set, so boot can continue without ask
 
 ## After Provisioning
 
-Initial provisioning gives you access to the system. From there, configure it for the job you want it to do:
+Initial provisioning gives you access to the system. From there, configure it for whatever you want it to do:
 
 - Set up the local users you want to use for everyday work. See [users on Makalu](../maintenance/makalu/users.md).
 - Configure networking for your environment and confirm how you will reach the device. See [networking on Makalu](../maintenance/makalu/networking.md).
