@@ -57,12 +57,8 @@ Merged extensions into '/usr'.
 `refresh` updates the active set of extensions, including any that were already
 merged. You can now run `tmux` as your normal user, without rebooting.
 
-To activate installed extensions automatically on subsequent boots, enable the
-system extension service once:
-
-```console
-$ systemctl enable systemd-sysext.service
-```
+System extensions are automatically enabled on boot. If you wish to disable them
+edit the kernel commandline to add `systemd.sysext=0`.
 
 ## Checking downloaded and active extensions
 
@@ -110,8 +106,8 @@ no longer be downloaded during OS updates.
 
 Enabled features are updated alongside the OS, using extension images built for
 the same version. Follow [Updating on Makalu](./updating.md) to install OS updates
-and reboot into the new version. With `systemd-sysext.service` enabled, compatible
-installed extensions are activated during boot.
+and reboot into the new version. Extensions are automatically enabled during boot,
+early enough that any generators they contain and such work.
 
 See [updatectl(1)](https://www.freedesktop.org/software/systemd/man/latest/updatectl.html)
 for feature management and
